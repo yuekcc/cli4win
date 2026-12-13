@@ -16,3 +16,6 @@ c3c compile -D RELEASE -O2 -g0 -o ../dist/open open.c3 win.c3
 
 echo Build launch
 c3c compile -D RELEASE -O2 -g0 -o ../dist/launch launch.c3 win.c3
+
+echo Build show_all_trays
+c3c compile -D RELEASE -O2 -g0 -o ../dist/show_all_trays show_all_trays.c3 cmd.c3

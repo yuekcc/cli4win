@@ -13,12 +13,16 @@ Bash shell 提示符，显示路径、git 分支、代码修改量。支持 wind
 
 读取配置，再调用 ShellExecuteW 执行指定的命令。需要配置 <exe_name>.json。exe_name 可以是任意名称。适合作为脚本的启动器。只支持 windows。有 c3、zig 和 odin 三个实现。
 
+**show_all_trays**
+
+把所有托盘图标固定显示。做法是把 HKCU:\Control Panel\NotifyIconSettings 下每项的 IsPromoted 设为 1，跑一次即可。只支持 windows，只有 c3 实现。
+
 ## 目录结构
 
 按编程语言归档，每个语言目录存放该语言的实现和对应的编译脚本：
 
 ```
-c3/     C3 实现：bash_prompt.c3、open.c3、launch.c3、win.c3、cmd.c3
+c3/     C3 实现：bash_prompt.c3、open.c3、launch.c3、show_all_trays.c3、win.c3、cmd.c3
 zig/    Zig 实现：bash_prompt.zig、open.zig、launch.zig、win.zig
 odin/   Odin 实现：bash_prompt.odin、open.odin、launch.odin、win/win.odin
 docs/   设计说明与语言对比
@@ -37,7 +41,7 @@ odin 实现需要 [odin](https://odin-lang.org/)。
 
 安装完上面工具后，在仓库根目录用 Bash 执行：
 
-- `sh c3/build.sh`：用 c3c 编译 bash_prompt、open、launch。
+- `sh c3/build.sh`：用 c3c 编译 bash_prompt、open、launch、show_all_trays。
 - `sh zig/build.sh`：用 zig 编译 bash_prompt、open、launch。
 - `sh odin/build.sh`：用 odin 编译 bash_prompt、open、launch。
 
