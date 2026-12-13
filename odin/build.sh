@@ -8,10 +8,7 @@ set -ex
 cd "$(dirname "$0")"
 mkdir -p ../dist
 
-# Smallest binary: -o:size optimizes for code size, and the remaining flags drop
-# the runtime checks (asserts, bounds checks, type asserts) a release CLI does
-# not need. On this target neither -lto (grows the binary) nor -no-crt
-# (unavailable on Windows) helps, and -o:size is smaller than -o:speed.
+# -o:speed 优先运行速度；-o:size 体积更小但启动更慢。运行时检查对 CLI 无用，一并关掉。
 FLAGS=(-o:speed -disable-assert -no-bounds-check -no-type-assert)
 
 echo Build bash_prompt
